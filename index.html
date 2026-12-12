@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGA TEXNIKA | Zamonaviy Elektronika va Maishiy Texnika Do'koni</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060b19',
+                            900: '#0b132b',
+                            800: '#132043',
+                            700: '#1c2e5e'
+                        },
+                        brand: {
+                            blue: '#2563eb',
+                            cyan: '#06b6d4',
+                            orange: '#f97316'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS Animations, Hover Effects & Responsive Styling */
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b132b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2563eb;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Tech Gradient Text */
+        .tech-gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #2563eb 50%, #f97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animated Hero Grid Background */
+        .hero-grid-bg {
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.2) 0%, transparent 45%),
+                linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* Floating Animation */
+        @keyframes floatDevice {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .animate-float-device {
+            animation: floatDevice 5s ease-in-out infinite;
+        }
+
+        /* Pulse Glow Animation */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+            50% { box-shadow: 0 0 25px 4px rgba(6, 182, 212, 0.35); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 3s infinite;
+        }
+
+        /* Product Card Hover Transitions */
+        .product-card {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.14);
+            border-color: #3b82f6;
+        }
+        .product-card .product-img {
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.07);
+        }
+
+        /* Button Shine & Hover Animation */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.45);
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -70%;
+            width: 25%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(25deg);
+            transition: left 0.6s ease;
+        }
+        .btn-primary:hover::after {
+            left: 125%;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Form Input Focus Ring */
+        .form-field:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Top Promo Ticker Bar -->
+    <div class="bg-gradient-to-r from-blue-700 via-cyan-600 to-blue-800 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-6">
+            <span><i class="fa-solid fa-truck-fast mr-1.5"></i> O'zbekistonning barcha shaharlariga tezkor yetkazib berish!</span>
+            <span class="hidden md:inline text-white/50">|</span>
+            <span class="hidden md:inline"><i class="fa-solid fa-shield-halved mr-1.5"></i> Rasmiy kafolat: China & Russian brendlari</span>
+        </div>
+    </div>
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white shadow-lg group-hover:scale-105 group-hover:rotate-3 transition-all duration-300">
+                        <i class="fa-solid fa-microchip text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">MEGA <span class="text-cyan-400">TEXNIKA</span></span>
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 -mt-1">China & Russian Tech</p>
+                    </div>
+                </a>
+
+                <!-- Live Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                        </span>
+                        <input type="text" id="search-input" placeholder="Texnika yoki brend qidirish (Xiaomi, Bork, Hisense...)"
+                               class="w-full bg-navy-800/90 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 transition-all">
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#home" class="hover:text-cyan-400 transition-colors">Bosh sahifa</a>
+                    <a href="#catalog" class="hover:text-cyan-400 transition-colors">Texnikalar</a>
+                    <a href="#brands" class="hover:text-cyan-400 transition-colors">Brendlar</a>
+                    <a href="#checkout" class="hover:text-cyan-400 transition-colors">Buyurtma berish</a>
+                </nav>
+
+                <!-- Cart Drawer Button & Mobile Menu -->
+                <div class="flex items-center gap-2.5">
+                    <button type="button" id="open-cart-drawer-btn"
+                            class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-all shadow-md cursor-pointer">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="hidden sm:inline">Savatcha</span>
+                        <span id="header-cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold bg-orange-500 text-white rounded-full">0</span>
+                    </button>
+
+                    <button type="button" id="mobile-menu-toggle" aria-label="Menyu"
+                            class="lg:hidden p-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search & Dropdown Menu -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    </span>
+                    <input type="text" id="mobile-search-input" placeholder="Texnika yoki brend qidirish..."
+                           class="w-full bg-navy-800 border border-white/10 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400">
+                </div>
+            </div>
+
+            <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-white/10 py-3 space-y-1.5">
+                <a href="#home" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-navy-800">Bosh sahifa</a>
+                <a href="#catalog" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-navy-800">Barcha Texnikalar</a>
+                <a href="#brands" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-navy-800">China & Russian Brendlar</a>
+                <a href="#checkout" class="block px-3 py-2 rounded-lg text-sm bg-blue-600/20 text-cyan-400 font-semibold">Buyurtma Rasmiylashtirish</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section id="home" class="bg-navy-950 hero-grid-bg text-white py-16 sm:py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/15 border border-cyan-400/30 text-cyan-300 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        <span>Ishonchli China & Russian Texnika Markazi</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                        Uyingiz va Biznesingiz Uchun <br>
+                        <span class="tech-gradient-text">Eng Sifatli Texnikalar</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        <strong>Xiaomi, Hisense, Haier, Midea, TCL</strong> (China) hamda <strong>Bork, Biryusa, Redmond, Vitek, Polaris</strong> (Russian) brendlarining original texnikalari. Sifat kafolati va hamyonbop narxlar!
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#catalog" class="btn-primary text-white font-bold px-7 py-4 rounded-2xl flex items-center gap-3 text-sm sm:text-base shadow-xl">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>Texnikalarni Ko'rish</span>
+                        </a>
+                        <a href="#checkout" class="px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2.5">
+                            <i class="fa-solid fa-bag-shopping text-orange-400"></i>
+                            <span>Buyurtma Berish</span>
+                        </a>
+                    </div>
+
+                    <!-- Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-cyan-400">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Original Sifat</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-orange-400">1-3 Yil</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Rasmiy Kafolat</p>
+                        </div>
+                        <div>
+                            <p class="font-display text-2xl sm:text-3xl font-bold text-blue-400">24/7</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Tez Yetkazish</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-gradient-to-b from-navy-800 to-navy-900 p-5 border border-white/15 shadow-2xl animate-float-device pulse-glow">
+                        <div class="relative rounded-2xl overflow-hidden h-72 sm:h-80 bg-navy-950">
+                            <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=900&q=80"
+                                 alt="Zamonaviy Elektronika va Maishiy Texnika"
+                                 onerror="this.src='https://placehold.co/800x600/0b132b/38bdf8?text=MEGA+TEXNIKA'"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3 flex gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold shadow">🇨🇳 CHINA</span>
+                                <span class="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold shadow">🇷🇺 RUSSIA</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-cyan-400 font-semibold uppercase tracking-wider">Barcha turdagi texnikalar</span>
+                                <h3 class="text-lg font-bold text-white mt-0.5">Smartfon, TV, Muzlatkich va Oshxona</h3>
+                            </div>
+                            <a href="#catalog" class="w-11 h-11 rounded-xl bg-orange-500 hover:bg-orange-400 text-white flex items-center justify-center transition-transform hover:scale-110">
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Strip (China & Russian Brands) -->
+    <section id="brands" class="py-10 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Rasmiy Hamkor Brendlar</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">China & Russian Ishlab Chiqaruvchilar</h2>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                    <span class="px-3.5 py-2 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-bold">🇨🇳 Xiaomi</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-bold">🇨🇳 Hisense</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-bold">🇨🇳 Haier</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-bold">🇨🇳 Midea & TCL</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 text-xs sm:text-sm font-bold">🇷🇺 BORK</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 text-xs sm:text-sm font-bold">🇷🇺 Biryusa</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 text-xs sm:text-sm font-bold">🇷🇺 Redmond & Vitek</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section id="catalog" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+                <span class="text-blue-600 text-xs font-extrabold uppercase tracking-[0.2em]">Katalog & Narxlar</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mt-2">
+                    Barcha <span class="text-blue-600">Texnikalar</span> Ro'yxati
+                </h2>
+                <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                    Har bir mahsulotning davlati (<strong>China</strong> yoki <strong>Russia</strong>), sifat darajasi va aniq narxi ko'rsatilgan. Kerakli texnikani savatchaga qo'shing!
+                </p>
+            </div>
+
+            <!-- Dual Filter Controls: Category + Country Origin -->
+            <div class="bg-white p-4 sm:p-6 rounded-3xl shadow-sm border border-slate-200/80 mb-10 space-y-4 reveal">
+                <!-- Category Tabs -->
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-2" id="category-tabs">
+                        <button type="button" data-category="all" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition-all cursor-pointer">
+                            Barcha Texnikalar
+                        </button>
+                        <button type="button" data-category="smart" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer">
+                            📱 Smartfon & Noutbuk
+                        </button>
+                        <button type="button" data-category="home" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer">
+                            ❄️ Maishiy Texnika
+                        </button>
+                        <button type="button" data-category="tv" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer">
+                            📺 Televizor & Audio
+                        </button>
+                        <button type="button" data-category="kitchen" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer">
+                            ☕ Oshxona Texnikasi
+                        </button>
+                    </div>
+
+                    <!-- Origin Country Filter -->
+                    <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl" id="origin-tabs">
+                        <button type="button" data-origin="all" class="origin-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition-all cursor-pointer">
+                            Hammasi
+                        </button>
+                        <button type="button" data-origin="China" class="origin-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-red-600 transition-all cursor-pointer">
+                            🇨🇳 China Brendlari
+                        </button>
+                        <button type="button" data-origin="Russia" class="origin-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-blue-600 transition-all cursor-pointer">
+                            🇷🇺 Russian Brendlari
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Product cards rendered dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty Search Result Message -->
+            <div id="no-products-found" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+                <i class="fa-solid fa-box-open text-4xl text-slate-300 mb-3"></i>
+                <h3 class="text-lg font-bold text-slate-800">Hech qanday texnika topilmadi</h3>
+                <p class="text-sm text-slate-500 mt-1">Boshqa kategoriya yoki qidiruv so'zini sinab ko'ring.</p>
+                <button type="button" id="reset-filters-btn" class="mt-4 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-500">
+                    Barcha texnikalarni ko'rsatish
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout & Customer Info Section -->
+    <section id="checkout" class="py-16 sm:py-24 bg-navy-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 hero-grid-bg opacity-60 pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-cyan-400 text-xs font-extrabold uppercase tracking-[0.2em]">Buyurtmani Rasmiylashtirish</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2">
+                    Ma'lumotlaringizni <span class="text-cyan-400">Kiriting</span>
+                </h2>
+                <p class="text-slate-300 mt-3 text-sm sm:text-base">
+                    Harid qilgan texnikalaringiz ro'yxati chap tomonda ko'rinib turadi. Ism, familya, telefon raqam va manzilingizni to'ldiring.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Column: Purchased Items Summary ("Qanday narsani harid qilgani") -->
+                <div class="lg:col-span-5 bg-navy-900 rounded-3xl p-6 sm:p-7 border border-white/10 shadow-2xl reveal">
+                    <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-bag-shopping text-cyan-400 text-lg"></i>
+                            <h3 class="text-lg font-bold text-white">Harid Qilingan Texnikalar</h3>
+                        </div>
+                        <button type="button" id="clear-cart-btn" class="hidden text-xs text-red-400 hover:text-red-300 font-semibold cursor-pointer">
+                            Tozalash
+                        </button>
+                    </div>
+
+                    <!-- Quick Add Select -->
+                    <div class="mt-4">
+                        <label for="quick-product-select" class="block text-xs text-slate-400 mb-1.5">Ro'yxatdan tez qo'shish:</label>
+                        <div class="flex gap-2">
+                            <select id="quick-product-select" class="w-full bg-navy-800 border border-white/10 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400">
+                                <option value="">-- Texnikani tanlang --</option>
+                            </select>
+                            <button type="button" id="quick-add-btn" aria-label="Qo'shish" class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-bold text-sm shrink-0 transition-colors cursor-pointer">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Purchased List -->
+                    <div id="purchased-list-container" class="mt-5 space-y-3 max-h-[340px] overflow-y-auto pr-1">
+                        <div id="empty-purchased-msg" class="text-center py-10 px-4 rounded-2xl bg-navy-950/70 border border-dashed border-white/15">
+                            <i class="fa-solid fa-cart-arrow-down text-3xl text-slate-500 mb-2"></i>
+                            <p class="text-sm text-slate-400">Hali hech qanday texnika tanlanmagan.</p>
+                            <a href="#catalog" class="inline-block mt-2 text-xs text-cyan-400 hover:underline font-semibold">
+                                Katalogdan texnika tanlang ↑
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Totals -->
+                    <div class="mt-6 pt-4 border-t border-white/10 space-y-2">
+                        <div class="flex justify-between text-sm text-slate-400">
+                            <span>Jami mahsulotlar soni:</span>
+                            <span id="checkout-total-count" class="text-white font-bold">0 dona</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-slate-400">
+                            <span>Yetkazib berish:</span>
+                            <span class="text-emerald-400 font-semibold">Bepul</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3 border-t border-white/10">
+                            <span class="text-base font-bold text-white">Umumiy summa:</span>
+                            <span id="checkout-total-price" class="text-xl sm:text-2xl font-extrabold text-cyan-400">0 so'm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Order Form -->
+                <div class="lg:col-span-7 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl reveal">
+                    <form id="order-form" novalidate class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <!-- Ism (Alohida) -->
+                            <div>
+                                <label for="firstName" class="block text-sm font-bold text-slate-700 mb-2">
+                                    Ismingiz <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-regular fa-user"></i>
+                                    </span>
+                                    <input type="text" id="firstName" name="firstName" autocomplete="given-name"
+                                           placeholder="Masalan: Jasurbek"
+                                           class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-3.5 text-slate-900 placeholder-slate-400 text-sm form-field transition-all">
+                                </div>
+                                <p id="error-firstName" class="text-xs text-red-600 mt-1.5 hidden font-medium">Iltimos, ismingizni faqat harflar bilan kiriting.</p>
+                            </div>
+
+                            <!-- Familya (Alohida) -->
+                            <div>
+                                <label for="lastName" class="block text-sm font-bold text-slate-700 mb-2">
+                                    Familyangiz <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                        <i class="fa-regular fa-id-card"></i>
+                                    </span>
+                                    <input type="text" id="lastName" name="lastName" autocomplete="family-name"
+                                           placeholder="Masalan: Tursunov"
+                                           class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-3.5 text-slate-900 placeholder-slate-400 text-sm form-field transition-all">
+                                </div>
+                                <p id="error-lastName" class="text-xs text-red-600 mt-1.5 hidden font-medium">Iltimos, familyangizni faqat harflar bilan kiriting.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <!-- Telefon Raqam (+998) -->
+                            <div>
+                                <label for="phone" class="block text-sm font-bold text-slate-700 mb-2">
+                                    Telefon raqamingiz <span class="text-red-500">*</span>
+                                </label>
+                                <div class="flex rounded-xl bg-slate-50 border border-slate-300 overflow-hidden focus-within:border-blue-600 focus-within:ring-4 focus-within:ring-blue-600/15 transition-all">
+                                    <span class="inline-flex items-center px-3.5 bg-slate-200/80 text-slate-800 font-extrabold text-sm border-r border-slate-300 select-none">
+                                        🇺🇿 +998
+                                    </span>
+                                    <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="12"
+                                           placeholder="90 123 45 67"
+                                           class="w-full bg-transparent px-3.5 py-3.5 text-slate-900 placeholder-slate-400 text-sm font-semibold focus:outline-none">
+                                </div>
+                                <p id="error-phone" class="text-xs text-red-600 mt-1.5 hidden font-medium">Telefon raqam 9 ta raqamdan iborat bo'lishi kerak (masalan: 90 123 45 67).</p>
+                            </div>
+
+                            <!-- Manzil (O'zbekistonning hamma shaharlari) -->
+                            <div>
+                                <label for="city" class="block text-sm font-bold text-slate-700 mb-2">
+                                    Manzil (Shahringiz) <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-blue-600 pointer-events-none">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </span>
+                                    <select id="city" name="city"
+                                            class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-8 py-3.5 text-slate-900 text-sm font-medium form-field appearance-none cursor-pointer">
+                                        <option value="">-- Shaharni tanlang --</option>
+                                        <option value="Toshkent shahri">Toshkent shahri</option>
+                                        <option value="Toshkent viloyati">Toshkent viloyati</option>
+                                        <option value="Andijon">Andijon</option>
+                                        <option value="Farg'ona">Farg'ona</option>
+                                        <option value="Namangan">Namangan</option>
+                                        <option value="Samarqand">Samarqand</option>
+                                        <option value="Buxoro">Buxoro</option>
+                                        <option value="Xiva">Xiva</option>
+                                        <option value="Urganch (Xorazm)">Urganch (Xorazm)</option>
+                                        <option value="Qarshi (Qashqadaryo)">Qarshi (Qashqadaryo)</option>
+                                        <option value="Termiz (Surxondaryo)">Termiz (Surxondaryo)</option>
+                                        <option value="Navoiy">Navoiy</option>
+                                        <option value="Jizzax">Jizzax</option>
+                                        <option value="Guliston (Sirdaryo)">Guliston (Sirdaryo)</option>
+                                        <option value="Nukus (Qoraqalpog'iston)">Nukus (Qoraqalpog'iston)</option>
+                                        <option value="Qo'qon">Qo'qon</option>
+                                        <option value="Marg'ilon">Marg'ilon</option>
+                                        <option value="Chirchiq">Chirchiq</option>
+                                        <option value="Olmaliq">Olmaliq</option>
+                                        <option value="Angren">Angren</option>
+                                        <option value="Shahrisabz">Shahrisabz</option>
+                                        <option value="Denov">Denov</option>
+                                        <option value="Zarafshon">Zarafshon</option>
+                                        <option value="Bekobod">Bekobod</option>
+                                    </select>
+                                    <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 pointer-events-none">
+                                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                                    </span>
+                                </div>
+                                <p id="error-city" class="text-xs text-red-600 mt-1.5 hidden font-medium">Iltimos, yetkazib berish shahrini tanlang.</p>
+                            </div>
+                        </div>
+
+                        <!-- Street / Additional Note -->
+                        <div>
+                            <label for="addressDetail" class="block text-sm font-bold text-slate-700 mb-2">
+                                Ko'cha / Uy manzili yoki qo'shimcha izoh (ixtiyoriy)
+                            </label>
+                            <textarea id="addressDetail" name="addressDetail" rows="2"
+                                      placeholder="Masalan: Chilonzor 9-kvartal, 14-uy yoki mo'ljal..."
+                                      class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 placeholder-slate-400 text-sm form-field transition-all"></textarea>
+                        </div>
+
+                        <!-- Empty Cart Error Alert -->
+                        <div id="error-cart" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2.5">
+                            <i class="fa-solid fa-circle-exclamation text-red-600 text-base"></i>
+                            <span>Iltimos, avval katalogdan kamida bitta texnikani savatchaga qo'shing!</span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submit-order-btn"
+                                class="w-full btn-primary text-white font-extrabold text-base py-4 rounded-2xl flex items-center justify-center gap-3 shadow-lg cursor-pointer">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Haridni Tasdiqlash va Buyurtma Berish</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-white/10 text-slate-400 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <span class="font-display text-lg font-bold text-white">MEGA TEXNIKA</span>
+            </div>
+            <p class="text-xs sm:text-sm text-center">
+                &copy; 2026 MEGA TEXNIKA UZBEKISTAN. China & Russian texnikalari rasmiy do'koni.
+            </p>
+            <a href="#home" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-blue-600 text-white flex items-center justify-center transition-colors" aria-label="Yuqoriga">
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Slide-Over Cart Drawer -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs">
+        <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-navy-950 text-white">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-cart-shopping text-cyan-400"></i>
+                    <h3 class="font-bold text-lg">Sizning Savatchangiz</h3>
+                </div>
+                <button type="button" id="close-drawer-btn" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="drawer-items-list" class="flex-1 overflow-y-auto p-5 space-y-3">
+                <!-- Drawer items injected via JS -->
+            </div>
+
+            <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm font-semibold text-slate-600">Jami summa:</span>
+                    <span id="drawer-total-price" class="text-xl font-extrabold text-blue-600">0 so'm</span>
+                </div>
+                <a href="#checkout" id="drawer-checkout-link" class="w-full btn-primary text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2">
+                    <span>Rasmiylashtirishga o'tish</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Receipt Modal -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div id="receipt-modal-box" class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl transform scale-95 opacity-0 transition-all">
+            <div class="text-center">
+                <div id="modal-status-icon" class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 id="modal-status-title" class="font-display text-2xl font-bold text-slate-900">Buyurtmangiz Qabul Qilindi!</h3>
+                <p id="modal-status-desc" class="text-slate-600 text-sm mt-2">
+                    Ma'lumotlaringiz va harid qilgan texnikalaringiz ro'yxati muvaffaqiyatli yuborildi.
+                </p>
+            </div>
+
+            <div id="modal-receipt-details" class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2 max-h-64 overflow-y-auto">
+                <!-- Receipt content injected here -->
+            </div>
+
+            <button type="button" id="close-receipt-modal-btn" class="mt-6 w-full btn-primary text-white font-bold py-3.5 rounded-xl cursor-pointer">
+                Yopish
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy-900 border border-cyan-400/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-cyan-500 text-navy-950 flex items-center justify-center text-xs font-extrabold">
+                <i class="fa-solid fa-check"></i>
+            </span>
+            <span id="toast-message" class="text-sm font-medium">Savatchaga qo'shildi</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Telegram Bot Configuration (Optional Live Notification)
+        const TELEGRAM_BOT_TOKEN = "8921496657:AAG-qXHdQhNWOPAuYPncijYr7h_SsiWBDVY";
+        const TELEGRAM_CHAT_ID = "-1005718463759";
+
+        // Comprehensive Electronics & Appliances Catalog (China & Russian Brands)
+        const techProducts = [
+            {
+                id: "xiaomi-14",
+                name: "Xiaomi 14 Ultra 5G (16/512GB)",
+                brand: "Xiaomi",
+                origin: "China",
+                category: "smart",
+                quality: "Premium Original",
+                warranty: "1 yil rasmiy kafolat",
+                price: 11800000,
+                specs: "Leica kamera, Snapdragon 8 Gen 3, 120Hz AMOLED",
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "biryusa-fridge",
+                name: "Biryusa 960NF No-Frost Muzlatkich",
+                brand: "Biryusa",
+                origin: "Russia",
+                category: "home",
+                quality: "Yuqori Sifat (A+)",
+                warranty: "3 yil rasmiy kafolat",
+                price: 6450000,
+                specs: "340L hajm, Total No-Frost, past shovqinli kompressor",
+                image: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "hisense-tv",
+                name: "Hisense 55\" 4K QLED Smart TV",
+                brand: "Hisense",
+                origin: "China",
+                category: "tv",
+                quality: "Premium QLED",
+                warranty: "2 yil rasmiy kafolat",
+                price: 5900000,
+                specs: "4K Ultra HD, Dolby Vision, VIDAA Smart OS, Wi-Fi",
+                image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "bork-coffee",
+                name: "BORK C804 Professional Qahva Mashinasi",
+                brand: "BORK",
+                origin: "Russia",
+                category: "kitchen",
+                quality: "Lyuks Klass",
+                warranty: "2 yil rasmiy kafolat",
+                price: 8200000,
+                specs: "Zanglamaydigan po'lat korpus, 15 bar bosim, kapuchinator",
+                image: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "haier-washer",
+                name: "Haier HW80 Inverter Kir Yuvish Mashinasi",
+                brand: "Haier",
+                origin: "China",
+                category: "home",
+                quality: "Original Inverter",
+                warranty: "3 yil motor kafolati",
+                price: 5150000,
+                specs: "8 kg sig'im, Direct Motion motor, bug' bilan tozalash",
+                image: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "redmond-multi",
+                name: "Redmond RMC-M90 Multivarka",
+                brand: "Redmond",
+                origin: "Russia",
+                category: "kitchen",
+                quality: "Standart + Sifat",
+                warranty: "2 yil rasmiy kafolat",
+                price: 1350000,
+                specs: "45 ta avtomatik dastur, keramika qoplamali 5L idish",
+                image: "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "lenovo-laptop",
+                name: "Lenovo IdeaPad Pro 5 Noutbuk",
+                brand: "Lenovo",
+                origin: "China",
+                category: "smart",
+                quality: "Premium Original",
+                warranty: "1 yil rasmiy kafolat",
+                price: 9400000,
+                specs: "Ryzen 7, 16GB RAM, 1TB NVMe SSD, 2.5K IPS ekran",
+                image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "vitek-vacuum",
+                name: "Vitek VT-1833 Siklon Changyutgich",
+                brand: "Vitek",
+                origin: "Russia",
+                category: "home",
+                quality: "Ishonchli Sifat",
+                warranty: "1 yil rasmiy kafolat",
+                price: 1490000,
+                specs: "2200W quvvat, HEPA filtr, qopsiz konteyner tizimi",
+                image: "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "midea-ac",
+                name: "Midea Alba Inverter 12 Konditsioner",
+                brand: "Midea",
+                origin: "China",
+                category: "home",
+                quality: "Original Inverter",
+                warranty: "3 yil kompressor kafolati",
+                price: 4650000,
+                specs: "35 kv.m uchun, Wi-Fi boshqaruv, past kuchlanishda ishlaydi",
+                image: "https://images.unsplash.com/photo-1614631446501-abcf76949734?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "polaris-kettle",
+                name: "Polaris PWK 1725CGL Smart Choynak",
+                brand: "Polaris",
+                origin: "Russia",
+                category: "kitchen",
+                quality: "Yuqori Sifat",
+                warranty: "2 yil rasmiy kafolat",
+                price: 680000,
+                specs: "1.7L issiqqa chidamli shisha, haroratni boshqarish, LED",
+                image: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "tcl-soundbar",
+                name: "TCL S643W 3.1 Dolby Audio Soundbar",
+                brand: "TCL",
+                origin: "China",
+                category: "tv",
+                quality: "Premium Audio",
+                warranty: "1 yil rasmiy kafolat",
+                price: 2150000,
+                specs: "240W quvvat, simsiz sabvufer, Bluetooth 5.3, HDMI ARC",
+                image: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "bork-microwave",
+                name: "BORK W511 Mikroto'lqinli Pech",
+                brand: "BORK",
+                origin: "Russia",
+                category: "kitchen",
+                quality: "Premium Original",
+                warranty: "2 yil rasmiy kafolat",
+                price: 3400000,
+                specs: "Inverter texnologiyasi, gril funksiyasi, sensor panel",
+                image: "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        // Cart State: Array of { id, quantity }
+        let cart = [];
+        let activeCategory = "all";
+        let activeOrigin = "all";
+        let searchQuery = "";
+
+        // Format Price in UZS
+        function formatUZS(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+        }
+
+        // Show Toast Notification
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            const toastMessage = document.getElementById("toast-message");
+            toastMessage.textContent = msg;
+            toast.classList.remove("translate-y-24", "opacity-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 2400);
+        }
+
+        // Render Product Catalog
+        function renderProducts() {
+            const grid = document.getElementById("products-grid");
+            const emptyState = document.getElementById("no-products-found");
+            grid.innerHTML = "";
+
+            const filtered = techProducts.filter(product => {
+                const matchCat = activeCategory === "all" || product.category === activeCategory;
+                const matchOrigin = activeOrigin === "all" || product.origin === activeOrigin;
+                const q = searchQuery.toLowerCase().trim();
+                const matchSearch = !q ||
+                    product.name.toLowerCase().includes(q) ||
+                    product.brand.toLowerCase().includes(q) ||
+                    product.origin.toLowerCase().includes(q) ||
+                    product.specs.toLowerCase().includes(q);
+                return matchCat && matchOrigin && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            filtered.forEach(product => {
+                const cartItem = cart.find(c => c.id === product.id);
+                const qty = cartItem ? cartItem.quantity : 0;
+
+                const isChina = product.origin === "China";
+                const originBadge = isChina
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-red-600 text-white shadow-sm">🇨🇳 China • ${product.brand}</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-blue-700 text-white shadow-sm">🇷🇺 Russia • ${product.brand}</span>`;
+
+                const card = document.createElement("div");
+                card.className = "product-card bg-white rounded-3xl border border-slate-200/90 overflow-hidden flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-56 bg-slate-100 overflow-hidden">
+                            <img src="${product.image}"
+                                 alt="${product.name}"
+                                 onerror="this.src='https://placehold.co/600x450/0f172a/38bdf8?text=${encodeURIComponent(product.brand)}'"
+                                 class="product-img w-full h-full object-cover">
+                            <div class="absolute top-3 left-3">
+                                ${originBadge}
+                            </div>
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-900/85 backdrop-blur-xs text-cyan-300">
+                                    <i class="fa-solid fa-star text-amber-400 mr-1"></i>Sifat: ${product.quality}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <div class="text-[11px] font-semibold text-emerald-600 mb-1">
+                                <i class="fa-solid fa-shield-check mr-1"></i>${product.warranty}
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                                ${product.specs}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block">Narxi:</span>
+                            <span class="text-base sm:text-lg font-extrabold text-blue-600">${formatUZS(product.price)}</span>
+                        </div>
+
+                        ${qty === 0 ? `
+                            <button type="button" onclick="addToCart('${product.id}')"
+                                    class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs sm:text-sm font-bold transition-colors flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Harid qilish</span>
+                            </button>
+                        ` : `
+                            <div class="flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-xl p-1">
+                                <button type="button" onclick="updateQuantity('${product.id}', -1)"
+                                        class="w-7 h-7 rounded-lg bg-white text-slate-800 hover:bg-red-500 hover:text-white font-bold text-xs shadow-xs transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <span class="text-sm font-extrabold text-blue-700 px-1.5">${qty}</span>
+                                <button type="button" onclick="updateQuantity('${product.id}', 1)"
+                                        class="w-7 h-7 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-bold text-xs shadow-xs transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        `}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Populate Quick Add Dropdown in Checkout Section
+        function populateQuickSelect() {
+            const select = document.getElementById("quick-product-select");
+            techProducts.forEach(p => {
+                const option = document.createElement("option");
+                option.value = p.id;
+                option.textContent = `[${p.origin}] ${p.name} — ${formatUZS(p.price)}`;
+                select.appendChild(option);
+            });
+        }
+
+        // Cart Actions
+        function addToCart(productId) {
+            const product = techProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ id: productId, quantity: 1 });
+            }
+
+            showToast(`"${product.name}" savatchaga qo'shildi!`);
+            syncUI();
+        }
+
+        function updateQuantity(productId, delta) {
+            const idx = cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+
+            cart[idx].quantity += delta;
+            if (cart[idx].quantity <= 0) {
+                cart.splice(idx, 1);
+            }
+            syncUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            syncUI();
+        }
+
+        // Sync Catalog Cards, Checkout List & Cart Drawer
+        function syncUI() {
+            renderProducts();
+            updateCheckoutSummary();
+            updateCartDrawer();
+        }
+
+        // Update Checkout Section ("Qanday narsani harid qilgani")
+        function updateCheckoutSummary() {
+            const container = document.getElementById("purchased-list-container");
+            const emptyMsg = document.getElementById("empty-purchased-msg");
+            const totalCountEl = document.getElementById("checkout-total-count");
+            const totalPriceEl = document.getElementById("checkout-total-price");
+            const headerBadge = document.getElementById("header-cart-badge");
+            const clearBtn = document.getElementById("clear-cart-btn");
+            const errorCart = document.getElementById("error-cart");
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            headerBadge.textContent = totalItems;
+            totalCountEl.textContent = `${totalItems} dona`;
+
+            if (cart.length === 0) {
+                container.innerHTML = "";
+                container.appendChild(emptyMsg);
+                emptyMsg.classList.remove("hidden");
+                clearBtn.classList.add("hidden");
+                totalPriceEl.textContent = "0 so'm";
+                return;
+            }
+
+            errorCart.classList.add("hidden");
+            clearBtn.classList.remove("hidden");
+            container.innerHTML = "";
+
+            let grandTotal = 0;
+
+            cart.forEach(item => {
+                const product = techProducts.find(p => p.id === item.id);
+                if (!product) return;
+
+                const subtotal = product.price * item.quantity;
+                grandTotal += subtotal;
+
+                const row = document.createElement("div");
+                row.className = "p-3.5 rounded-2xl bg-navy-950/90 border border-white/10 flex items-center justify-between gap-3";
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${product.image}" alt="${product.name}" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${product.origin === 'China' ? 'bg-red-500/20 text-red-300' : 'bg-blue-500/20 text-blue-300'}">
+                                ${product.origin} • ${product.brand}
+                            </span>
+                            <h4 class="text-xs sm:text-sm font-bold text-white truncate mt-1">${product.name}</h4>
+                            <p class="text-xs text-cyan-400 font-semibold">${item.quantity} x ${formatUZS(product.price)}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="updateQuantity('${product.id}', -1)"
+                                class="w-7 h-7 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold cursor-pointer">-</button>
+                        <span class="text-xs font-bold text-white px-1">${item.quantity}</span>
+                        <button type="button" onclick="updateQuantity('${product.id}', 1)"
+                                class="w-7 h-7 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold cursor-pointer">+</button>
+                        <button type="button" onclick="removeFromCart('${product.id}')" aria-label="O'chirish"
+                                class="w-7 h-7 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-red-400 text-xs ml-1 cursor-pointer">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            totalPriceEl.textContent = formatUZS(grandTotal);
+        }
+
+        // Update Slide-Over Cart Drawer
+        function updateCartDrawer() {
+            const list = document.getElementById("drawer-items-list");
+            const totalEl = document.getElementById("drawer-total-price");
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-16 text-slate-400">
+                        <i class="fa-solid fa-cart-shopping text-4xl mb-3 text-slate-300"></i>
+                        <p class="text-sm font-medium">Savatchangiz hozircha bo'sh</p>
+                    </div>
+                `;
+                totalEl.textContent = "0 so'm";
+                return;
+            }
+
+            list.innerHTML = "";
+            let total = 0;
+
+            cart.forEach(item => {
+                const product = techProducts.find(p => p.id === item.id);
+                if (!product) return;
+                total += product.price * item.quantity;
+
+                const div = document.createElement("div");
+                div.className = "flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200";
+                div.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${product.image}" alt="${product.name}" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                        <div class="min-w-0">
+                            <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${product.name}</h4>
+                            <p class="text-xs text-blue-600 font-bold">${item.quantity} dona × ${formatUZS(product.price)}</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="removeFromCart('${product.id}')" class="text-red-500 hover:text-red-700 p-2 cursor-pointer">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                list.appendChild(div);
+            });
+
+            totalEl.textContent = formatUZS(total);
+        }
+
+        // Drawer Open / Close Handlers
+        function openCartDrawer() {
+            const overlay = document.getElementById("cart-drawer-overlay");
+            const drawer = document.getElementById("cart-drawer");
+            overlay.classList.remove("hidden");
+            requestAnimationFrame(() => {
+                drawer.classList.remove("translate-x-full");
+            });
+        }
+
+        function closeCartDrawer() {
+            const overlay = document.getElementById("cart-drawer-overlay");
+            const drawer = document.getElementById("cart-drawer");
+            drawer.classList.add("translate-x-full");
+            setTimeout(() => {
+                overlay.classList.add("hidden");
+            }, 300);
+        }
+
+        // Input Validation & Formatting
+        function setupFormValidation() {
+            const firstNameEl = document.getElementById("firstName");
+            const lastNameEl = document.getElementById("lastName");
+            const phoneEl = document.getElementById("phone");
+
+            // Letters-only filter for First Name and Last Name
+            const filterLetters = (e) => {
+                e.target.value = e.target.value.replace(/[^a-zA-Zа-яА-ЯёЁўқғҳЎҚҒҲʼ'`\s-]/g, "");
+            };
+
+            firstNameEl.addEventListener("input", (e) => {
+                filterLetters(e);
+                if (e.target.value.trim().length >= 2) {
+                    document.getElementById("error-firstName").classList.add("hidden");
+                }
+            });
+
+            lastNameEl.addEventListener("input", (e) => {
+                filterLetters(e);
+                if (e.target.value.trim().length >= 2) {
+                    document.getElementById("error-lastName").classList.add("hidden");
+                }
+            });
+
+            // Phone formatting: 9 digits after +998 -> XX XXX XX XX
+            phoneEl.addEventListener("input", (e) => {
+                const digits = e.target.value.replace(/\D/g, "").slice(0, 9);
+                let formatted = "";
+                if (digits.length > 0) formatted += digits.substring(0, 2);
+                if (digits.length > 2) formatted += " " + digits.substring(2, 5);
+                if (digits.length > 5) formatted += " " + digits.substring(5, 7);
+                if (digits.length > 7) formatted += " " + digits.substring(7, 9);
+                e.target.value = formatted;
+
+                if (digits.length === 9) {
+                    document.getElementById("error-phone").classList.add("hidden");
+                }
+            });
+
+            document.getElementById("city").addEventListener("change", (e) => {
+                if (e.target.value) {
+                    document.getElementById("error-city").classList.add("hidden");
+                }
+            });
+        }
+
+        // Receipt Modal Controls
+        function showReceiptModal({ success, title, desc, receiptHtml }) {
+            const modal = document.getElementById("receipt-modal");
+            const box = document.getElementById("receipt-modal-box");
+            const icon = document.getElementById("modal-status-icon");
+            const titleEl = document.getElementById("modal-status-title");
+            const descEl = document.getElementById("modal-status-desc");
+            const detailsEl = document.getElementById("modal-receipt-details");
+
+            if (success) {
+                icon.className = "w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl";
+                icon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else {
+                icon.className = "w-16 h-16 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4 text-3xl";
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            }
+
+            titleEl.textContent = title;
+            descEl.textContent = desc;
+            detailsEl.innerHTML = receiptHtml || "";
+            detailsEl.classList.toggle("hidden", !receiptHtml);
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            requestAnimationFrame(() => {
+                box.classList.remove("scale-95", "opacity-0");
+                box.classList.add("scale-100", "opacity-100");
+            });
+        }
+
+        function closeReceiptModal() {
+            const modal = document.getElementById("receipt-modal");
+            const box = document.getElementById("receipt-modal-box");
+            box.classList.remove("scale-100", "opacity-100");
+            box.classList.add("scale-95", "opacity-0");
+            setTimeout(() => {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }, 200);
+        }
+
+        // Send Order Details to Telegram
+        async function sendOrderTelegram(order) {
+            const itemsFormatted = order.items
+                .map((item, idx) => `${idx + 1}. ${item.name} [${item.origin} - ${item.brand}] (${item.quantity} dona) — ${formatUZS(item.price * item.quantity)}`)
+                .join("\n");
+
+            const message =
+`🛒 <b>YANGI TEXNIKA DO'KONI BUYURTMASI!</b>
+
+👤 <b>Ism:</b> ${order.firstName}
+👥 <b>Familya:</b> ${order.lastName}
+📞 <b>Telefon:</b> +998 ${order.phone}
+📍 <b>Manzil (Shahar):</b> ${order.city}${order.addressDetail ? `\n🏠 <b>Aniq manzil:</b> ${order.addressDetail}` : ""}
+
+📦 <b>Harid qilingan texnikalar:</b>
+${itemsFormatted}
+
+💰 <b>Umumiy summa:</b> ${formatUZS(order.totalPrice)}`;
+
+            const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: message,
+                    parse_mode: "HTML"
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("Telegram yuborishda xatolik");
+            }
+            return response.json();
+        }
+
+        // Initialize Application
+        document.addEventListener("DOMContentLoaded", () => {
+            renderProducts();
+            populateQuickSelect();
+            setupFormValidation();
+
+            // Category Filter Clicks
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".cat-btn").forEach(b => {
+                        b.classList.remove("active", "bg-blue-600", "text-white");
+                        b.classList.add("bg-slate-100", "text-slate-700");
+                    });
+                    btn.classList.add("active", "bg-blue-600", "text-white");
+                    btn.classList.remove("bg-slate-100", "text-slate-700");
+                    activeCategory = btn.dataset.category;
+                    renderProducts();
+                });
+            });
+
+            // Origin Country Filter Clicks
+            document.querySelectorAll(".origin-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".origin-btn").forEach(b => {
+                        b.classList.remove("active", "bg-white", "text-slate-900", "shadow-sm");
+                        b.classList.add("text-slate-600");
+                    });
+                    btn.classList.add("active", "bg-white", "text-slate-900", "shadow-sm");
+                    btn.classList.remove("text-slate-600");
+                    activeOrigin = btn.dataset.origin;
+                    renderProducts();
+                });
+            });
+
+            // Live Search Inputs (Desktop & Mobile)
+            const desktopSearch = document.getElementById("search-input");
+            const mobileSearch = document.getElementById("mobile-search-input");
+            const handleSearch = (val) => {
+                searchQuery = val;
+                desktopSearch.value = val;
+                mobileSearch.value = val;
+                renderProducts();
+            };
+            desktopSearch.addEventListener("input", (e) => handleSearch(e.target.value));
+            mobileSearch.addEventListener("input", (e) => handleSearch(e.target.value));
+
+            // Reset Filters Button
+            document.getElementById("reset-filters-btn").addEventListener("click", () => {
+                activeCategory = "all";
+                activeOrigin = "all";
+                handleSearch("");
+                document.querySelector('.cat-btn[data-category="all"]').click();
+                document.querySelector('.origin-btn[data-origin="all"]').click();
+            });
+
+            // Quick Add Button in Checkout
+            document.getElementById("quick-add-btn").addEventListener("click", () => {
+                const select = document.getElementById("quick-product-select");
+                if (!select.value) return;
+                addToCart(select.value);
+                select.value = "";
+            });
+
+            // Clear Cart Button
+            document.getElementById("clear-cart-btn").addEventListener("click", () => {
+                cart = [];
+                syncUI();
+                showToast("Savatcha tozalandi");
+            });
+
+            // Cart Drawer Events
+            document.getElementById("open-cart-drawer-btn").addEventListener("click", openCartDrawer);
+            document.getElementById("close-drawer-btn").addEventListener("click", closeCartDrawer);
+            document.getElementById("drawer-checkout-link").addEventListener("click", closeCartDrawer);
+            document.getElementById("cart-drawer-overlay").addEventListener("click", (e) => {
+                if (e.target.id === "cart-drawer-overlay") closeCartDrawer();
+            });
+
+            // Mobile Nav Toggle
+            document.getElementById("mobile-menu-toggle").addEventListener("click", () => {
+                document.getElementById("mobile-nav-menu").classList.toggle("hidden");
+            });
+
+            // Close Receipt Modal
+            document.getElementById("close-receipt-modal-btn").addEventListener("click", closeReceiptModal);
+            document.getElementById("receipt-modal").addEventListener("click", (e) => {
+                if (e.target.id === "receipt-modal") closeReceiptModal();
+            });
+
+            // Checkout Form Submit
+            document.getElementById("order-form").addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const firstName = document.getElementById("firstName").value.trim();
+                const lastName = document.getElementById("lastName").value.trim();
+                const phoneFormatted = document.getElementById("phone").value.trim();
+                const phoneDigits = phoneFormatted.replace(/\D/g, "");
+                const city = document.getElementById("city").value;
+                const addressDetail = document.getElementById("addressDetail").value.trim();
+
+                let valid = true;
+
+                if (firstName.length < 2) {
+                    document.getElementById("error-firstName").classList.remove("hidden");
+                    valid = false;
+                } else {
+                    document.getElementById("error-firstName").classList.add("hidden");
+                }
+
+                if (lastName.length < 2) {
+                    document.getElementById("error-lastName").classList.remove("hidden");
+                    valid = false;
+                } else {
+                    document.getElementById("error-lastName").classList.add("hidden");
+                }
+
+                if (phoneDigits.length !== 9) {
+                    document.getElementById("error-phone").classList.remove("hidden");
+                    valid = false;
+                } else {
+                    document.getElementById("error-phone").classList.add("hidden");
+                }
+
+                if (!city) {
+                    document.getElementById("error-city").classList.remove("hidden");
+                    valid = false;
+                } else {
+                    document.getElementById("error-city").classList.add("hidden");
+                }
+
+                if (cart.length === 0) {
+                    document.getElementById("error-cart").classList.remove("hidden");
+                    valid = false;
+                } else {
+                    document.getElementById("error-cart").classList.add("hidden");
+                }
+
+                if (!valid) return;
+
+                const detailedItems = cart.map(item => {
+                    const p = techProducts.find(prod => prod.id === item.id);
+                    return { ...p, quantity: item.quantity };
+                });
+                const totalPrice = detailedItems.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+
+                const submitBtn = document.getElementById("submit-order-btn");
+                const origHtml = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Buyurtma yuborilmoqda...</span>';
+
+                const receiptHtml = `
+                    <p><strong>Mijoz:</strong> ${firstName} ${lastName}</p>
+                    <p><strong>Telefon raqam:</strong> +998 ${phoneFormatted}</p>
+                    <p><strong>Manzil (Shahar):</strong> ${city}${addressDetail ? ` (${addressDetail})` : ""}</p>
+                    <div class="pt-2 border-t border-slate-200">
+                        <p class="font-bold text-slate-900 mb-1">Harid qilingan texnikalar:</p>
+                        <ul class="list-disc pl-4 space-y-1">
+                            ${detailedItems.map(i => `<li>${i.name} (${i.origin} • ${i.brand}) — ${i.quantity} dona (${formatUZS(i.price * i.quantity)})</li>`).join("")}
+                        </ul>
+                    </div>
+                    <p class="pt-2 border-t border-slate-200 text-blue-600 font-extrabold text-base">Jami summa: ${formatUZS(totalPrice)}</p>
+                `;
+
+                try {
+                    await sendOrderTelegram({
+                        firstName,
+                        lastName,
+                        phone: phoneFormatted,
+                        city,
+                        addressDetail,
+                        items: detailedItems,
+                        totalPrice
+                    });
+                } catch (err) {
+                    console.warn("Telegram xabarnoma yuborishda tarmoq xatosi:", err);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = origHtml;
+
+                    showReceiptModal({
+                        success: true,
+                        title: "Haridingiz Muvaffaqiyatli Rasmiylashtirildi!",
+                        desc: "Buyurtmangiz qabul qilindi. Operatorlarimiz tez orada siz bilan bog'lanishadi.",
+                        receiptHtml
+                    });
+
+                    document.getElementById("order-form").reset();
+                    cart = [];
+                    syncUI();
+                }
+            });
+
+            // Scroll Reveal Animation Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
